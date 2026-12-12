@@ -25,16 +25,19 @@
   <div id="header">
     <div class="center">
 
-      <a href="#"><img class="logo" src="KGE.svg"></a>
-      <nav>
+      <a href="#" class="move-btn" data-target=".section-1"><img class="logo" src="KGE.svg" alt="김가을 로고"></a>
+      <nav id="nav">
         <ul id="gnb">
           <li class="move-btn" data-target=".section-1">Main</li>
-          <li class="move-btn" data-target=".profile-title">Profile</li>
-          <li class="move-btn" data-target=".portfolio-title">Portfolio</li>
+          <li class="move-btn" data-target="#profile">Profile</li>
+          <li class="move-btn" data-target="#portfolio">Portfolio</li>
           <li class="move-btn" data-target="#OtherWork">Other Work</li>
           <li class="move-btn" data-target="#Contact">Contact</li>
         </ul>
       </nav>
+      <button class="m-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
 
     </div>
   </div>
@@ -43,15 +46,16 @@
     <div class="section-1">
 
       <video class="vid-bg" src="최종.mp4" playsinline muted autoplay loop></video>
+      <div class="scroll-hint move-btn" data-target="#profile">SCROLL</div>
     </div>
     <div class="center">
-      <div class="profile-wrap">
-        <div class="profile-set">
+      <div class="profile-wrap" id="profile">
+        <div class="profile-set reveal">
           <img class="circle" src="images/Ellipse 프로필타이틀.png" alt="">
           <div class="profile-title"> Profile</div>
         </div>
 
-        <div class="intro-wrapper">
+        <div class="intro-wrapper reveal">
           <div class="profile-img">
             <img src="images/Ellipse 11.png" alt="프로필이미지">
           </div>
@@ -172,7 +176,7 @@
         <section id="portfolio">
 
           <!-- 타이틀 -->
-          <div class="portfolio-title">
+          <div class="portfolio-title reveal">
             <img class="circle" src="images/Ellipse 프로필타이틀.png" alt="">
             <h2>Portfolio</h2>
           </div>
@@ -216,7 +220,7 @@
               </div>
 
               <div class="port-right">
-                <img src="images/여수.png">
+                <img src="images/여수.png" alt="2024 여수관광 홍보 공모전 작품">
               </div>
             </div>
 
@@ -246,7 +250,7 @@
               </div>
 
               <div class="port-right">
-               <img src="images/SUNDAYMOORE.jpg">
+               <img src="images/SUNDAYMOORE.jpg" alt="선데이무어 웹디자인">
 
               </div>
             </div>
@@ -278,7 +282,7 @@
               </div>
 
               <div class="port-right">
-                <img src="images/heenytsuki.jpg">
+                <img src="images/heenytsuki.jpg" alt="heenytsuki 홈페이지">
               </div>
             </div>
 
@@ -293,7 +297,7 @@
         <section id="OtherWork">
 
           <!-- 타이틀 -->
-          <div class=" OtherWork-title">
+          <div class="OtherWork-title reveal">
             <img class="circle" src="images/Ellipse 프로필타이틀.png" alt="">
             <h2>Other Work</h2>
           </div>
@@ -302,13 +306,13 @@
             <div class="arrow">
               <i class="fa-solid fa-angles-down"></i>
             </div>
-            <a href="other.html" class="other-thumb">
           </div>
-          <img src="images/맥.png" alt="">
-          <!-- hover 오버레이 -->
-          <div class="hover-circle">
-            <span>Click</span>
-          </div>
+          <a href="other.html" class="other-thumb reveal">
+            <img src="images/맥.png" alt="Other Work 보러가기">
+            <!-- hover 오버레이 -->
+            <div class="hover-circle">
+              <span>Click</span>
+            </div>
           </a>
           <p class="scroll-thank">Thanks for scrolling. <br class="on">
             Let’s connect.</p>
@@ -317,12 +321,12 @@
 
 
         <section id="Contact">
-          <div class=" Contact-title">
+          <div class="Contact-title reveal">
             <img class="circle" src="images/Ellipse 프로필타이틀.png" alt="">
             <h2>Contact</h2>
           </div>
 
-          <div class="contact-wrap">
+          <div class="contact-wrap reveal">
             <p class="contact-msg">
               브랜드 감성과 시각적 메시지를<br class="on">
               웹으로 구현하는 디자이너입니다.
@@ -340,7 +344,7 @@
               <div class="contact-row">
                 <span class="label">E-mail</span>
                 <a class="value link" href="mailto:gaeul.work@gmail.com">
-                  gaeul.work <br class="on"> @gmail.com
+                  gaeul.work@gmail.com
                 </a>
               </div>
 
@@ -366,89 +370,110 @@
       </div>
     </div>
   </div>
+  <button class="to-top" type="button" aria-label="맨 위로">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
   <script>
-    // ============================
-    // PC 메뉴 hover / active
-    // ============================
-
+    const header = document.getElementById("header");
+    const nav = document.getElementById("nav");
+    const mBtn = document.querySelector(".m-btn");
     const menuItems = document.querySelectorAll("#gnb > li");
+    const toTop = document.querySelector(".to-top");
 
-    menuItems.forEach(item => {
-      item.addEventListener("mouseenter", () => {
-        item.classList.add("hovering");
+    // ============================
+    // 모바일 메뉴 열기 / 닫기
+    // ============================
+    function setMenu(open) {
+      nav.classList.toggle("open", open);
+      mBtn.classList.toggle("open", open);
+      mBtn.setAttribute("aria-expanded", open);
+      mBtn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    }
+
+    mBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+
+    // ============================
+    // 메뉴 클릭 → 스크롤 이동
+    // ============================
+    document.querySelectorAll(".move-btn").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.preventDefault();
+        const section = document.querySelector(btn.dataset.target);
+        if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+        setMenu(false);
       });
+    });
 
-      item.addEventListener("mouseleave", () => {
-        item.classList.remove("hovering");
-      });
+    // ============================
+    // 스크롤: 헤더 축소 / 맨위로 버튼
+    // ============================
+    function onScroll() {
+      const y = window.scrollY;
+      header.classList.toggle("scrolled", y > 40);
+      toTop.classList.toggle("show", y > window.innerHeight);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
 
-      item.addEventListener("click", () => {
+    toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // ============================
+    // 현재 섹션에 맞춰 메뉴 active
+    // ============================
+    const sectionMap = [...menuItems].map(li => ({ li, el: document.querySelector(li.dataset.target) }));
+
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
         menuItems.forEach(li => li.classList.remove("active"));
-        item.classList.add("active");
+        const hit = sectionMap.find(m => m.el === entry.target);
+        if (hit) hit.li.classList.add("active");
       });
-    });
+    }, { rootMargin: "-45% 0px -50% 0px" });
 
-
-    // ============================
-    // PC 메뉴 클릭 → 스크롤 이동
-    // ============================
-
-    const moveBtns = document.querySelectorAll(".move-btn");
-
-    moveBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-target");
-        const section = document.querySelector(target);
-
-        if (section) {
-          section.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-          });
-        }
-      });
-    });
-
+    sectionMap.forEach(m => m.el && navObserver.observe(m.el));
 
     // ============================
     // reveal animation (스크롤)
     // ============================
-
-    const revealItems = document.querySelectorAll(".reveal");
-
-    function revealOnScroll() {
-      revealItems.forEach(item => {
-        const itemTop = item.getBoundingClientRect().top;
-        const windowHeight = window.innerHeight;
-
-        if (itemTop < windowHeight * 0.9) {
-          item.classList.add("show");
-        } else {
-          item.classList.remove("show");
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          revealObserver.unobserve(entry.target);
         }
       });
-    }
+    }, { threshold: 0.12 });
 
-    window.addEventListener("scroll", revealOnScroll);
-    window.addEventListener("load", revealOnScroll);
-
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
 
     // ============================
-    // Portfolio 탭 기능 (PC)
+    // Portfolio 탭 (스와이프 지원)
     // ============================
-
     const tabBtns = document.querySelectorAll(".portfolio-tabs .tab");
     const portBoxes = document.querySelectorAll(".port-box");
+    let current = 0;
 
-    tabBtns.forEach((btn, index) => {
-      btn.addEventListener("click", () => {
-        tabBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
+    function showTab(index) {
+      current = (index + portBoxes.length) % portBoxes.length;
+      tabBtns.forEach((b, i) => b.classList.toggle("active", i === current));
+      portBoxes.forEach((box, i) => box.classList.toggle("show", i === current));
+    }
 
-        portBoxes.forEach(box => box.classList.remove("show"));
-        portBoxes[index].classList.add("show");
-      });
-    });
+    tabBtns.forEach((btn, index) => btn.addEventListener("click", () => showTab(index)));
+
+    const body = document.querySelector(".portfolio-body");
+    let startX = 0, startY = 0;
+    body.addEventListener("touchstart", e => {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+    body.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) showTab(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
   </script>
 
 
