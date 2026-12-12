@@ -225,6 +225,62 @@ img { max-width: 100%; }
   box-shadow: var(--shadow-lg);
 }
 
+/* 툴 아이콘 */
+.skill-box { margin-top: 36px; }
+
+.skill-title {
+  font-family: "Prosto One", sans-serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-align: center;
+  color: #888;
+  margin-bottom: 14px;
+}
+
+.skill-icons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px 8px;
+}
+
+.skill-icons li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.ico {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  transition: transform .3s;
+}
+
+.skill-icons li:hover .ico { transform: translateY(-4px); }
+
+.skill-icons em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 500;
+  color: #555;
+  white-space: nowrap;
+}
+
+.ico.ps { background: #001e36; color: #31a8ff; }
+.ico.ai { background: #330000; color: #ff9a00; }
+.ico.figma { background: #1e1e1e; color: #fff; font-size: 24px; }
+.ico.cafe24 { background: #f2f4ff; color: #3d5afe; font-size: 16px; }
+.ico.html { background: #fdeee9; color: #e34f26; font-size: 26px; }
+.ico.css { background: #e8f1fa; color: #1572b6; font-size: 26px; }
+.ico.js { background: #f7df1e; color: #222; font-size: 28px; }
+.ico.gen { background: #111; color: var(--cyan); font-size: 22px; }
+
 .intro-bubble {
   position: relative;
   max-width: 620px;
@@ -698,7 +754,9 @@ img { max-width: 100%; }
 
   /* 프로필: 세로 배치, 말풍선 꼬리 위쪽 */
   .intro-wrapper { flex-direction: column; gap: 34px; padding: 40px 0 60px; }
-  .profile-img { width: 200px; }
+  .profile-img { width: 100%; max-width: 340px; }
+  .profile-img img { width: 200px; margin: 0 auto; }
+  .skill-box { margin-top: 28px; }
   .intro-bubble { text-align: center; padding: 28px 24px; }
   .intro-bubble br { display: none; }
   .intro-bubble::before {
