@@ -261,12 +261,8 @@ img { max-width: 100%; }
   padding: 34px 36px;
   background: #fff;
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  border: 1px solid rgba(0, 0, 0, .04);
-  transition: transform .35s, box-shadow .35s;
+  border: 1px solid rgba(0, 0, 0, .08);
 }
-
-.profile-section:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
 
 .profile-section h2 {
   font-size: 22px;
@@ -336,6 +332,9 @@ img { max-width: 100%; }
 
 .portfolio-tabs .tab:hover { background: #333; }
 .portfolio-tabs .tab.active { background: var(--blue); }
+
+.port-nav { position: relative; }
+.port-select-btn { display: none; }
 
 .port-box {
   display: none;
@@ -656,9 +655,81 @@ img { max-width: 100%; }
   .profile-section { padding: 26px 22px; }
   .profile-section h2 { font-size: 20px; }
 
-  /* 포트폴리오 탭 */
-  .portfolio-tabs { gap: 6px; }
-  .portfolio-tabs .tab { font-size: 14px; padding: 13px 8px; border-radius: 12px 40px 0 0; }
+  /* 포트폴리오: 탭 대신 햄버거 드롭다운 */
+  .port-select-btn {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border: 0;
+    border-radius: 18px 18px 0 0;
+    background: #111;
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .port-current { display: flex; align-items: center; gap: 10px; }
+  .port-current::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cyan);
+  }
+
+  .port-burger { position: relative; width: 22px; height: 16px; }
+  .port-burger span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform .3s, opacity .2s, top .3s;
+  }
+  .port-burger span:nth-child(1) { top: 0; }
+  .port-burger span:nth-child(2) { top: 7px; }
+  .port-burger span:nth-child(3) { top: 14px; }
+  .port-nav.open .port-burger span:nth-child(1) { top: 7px; transform: rotate(45deg); }
+  .port-nav.open .port-burger span:nth-child(2) { opacity: 0; }
+  .port-nav.open .port-burger span:nth-child(3) { top: 7px; transform: rotate(-45deg); }
+
+  .portfolio-tabs {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    flex-direction: column;
+    gap: 0;
+    background: #111;
+    border-radius: 0 0 18px 18px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition: clip-path .35s cubic-bezier(.7, 0, .2, 1), visibility .35s;
+  }
+
+  .port-nav.open .portfolio-tabs { clip-path: inset(0 0 0 0); visibility: visible; }
+
+  .portfolio-tabs .tab,
+  .portfolio-tabs .tab:hover {
+    max-width: none;
+    padding: 16px 20px 16px 38px;
+    border-radius: 0;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+    background: transparent;
+    color: rgba(255, 255, 255, .7);
+    font-size: 15px;
+    text-align: left;
+  }
+
+  .portfolio-tabs .tab.active { background: transparent; color: var(--cyan); }
 
   .port-box { padding: 24px 22px 34px; border-radius: 0 0 22px 22px; }
   .port-right { border-radius: 12px; }
@@ -680,8 +751,6 @@ img { max-width: 100%; }
 }
 
 @media (max-width: 480px) {
-  .portfolio-tabs .tab { font-size: 12px; padding: 12px 4px; letter-spacing: -.3px; line-height: 1.3; }
-  .portfolio-tabs { gap: 4px; }
   .exp-row { gap: 12px; }
   .exp-row p { font-size: 15px; }
   .exp-row span { font-size: 12px; }

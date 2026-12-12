@@ -182,10 +182,17 @@
           </div>
 
           <!-- 탭 -->
-          <div class="portfolio-tabs">
-            <button class="tab active" data-index="0">여수 최우수상</button>
-            <button class="tab" data-index="1">SUNDAY MOORE</button>
-            <button class="tab" data-index="2">heenytsuki</button>
+          <div class="port-nav">
+            <!-- 모바일 전용: 현재 작품 + 햄버거 -->
+            <button class="port-select-btn" type="button" aria-expanded="false" aria-label="작품 목록 열기">
+              <span class="port-current">여수 최우수상</span>
+              <span class="port-burger"><span></span><span></span><span></span></span>
+            </button>
+            <div class="portfolio-tabs">
+              <button class="tab active" data-index="0">여수 최우수상</button>
+              <button class="tab" data-index="1">SUNDAY MOORE</button>
+              <button class="tab" data-index="2">heenytsuki</button>
+            </div>
           </div>
 
           <!-- 탭 콘텐츠 전체 wrap -->
@@ -453,12 +460,29 @@
     // ============================
     const tabBtns = document.querySelectorAll(".portfolio-tabs .tab");
     const portBoxes = document.querySelectorAll(".port-box");
+    const portNav = document.querySelector(".port-nav");
+    const portSelectBtn = document.querySelector(".port-select-btn");
+    const portCurrent = document.querySelector(".port-current");
     let current = 0;
+
+    function setPortMenu(open) {
+      portNav.classList.toggle("open", open);
+      portSelectBtn.setAttribute("aria-expanded", open);
+      portSelectBtn.setAttribute("aria-label", open ? "작품 목록 닫기" : "작품 목록 열기");
+    }
+
+    portSelectBtn.addEventListener("click", () => setPortMenu(!portNav.classList.contains("open")));
+
+    document.addEventListener("click", e => {
+      if (!portNav.contains(e.target)) setPortMenu(false);
+    });
 
     function showTab(index) {
       current = (index + portBoxes.length) % portBoxes.length;
       tabBtns.forEach((b, i) => b.classList.toggle("active", i === current));
       portBoxes.forEach((box, i) => box.classList.toggle("show", i === current));
+      portCurrent.textContent = tabBtns[current].textContent;
+      setPortMenu(false);
     }
 
     tabBtns.forEach((btn, index) => btn.addEventListener("click", () => showTab(index)));
