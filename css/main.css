@@ -421,13 +421,80 @@ img { max-width: 100%; }
 .other-thumb {
   position: relative;
   display: block;
-  width: fit-content;
-  max-width: 100%;
+  width: min(100%, 900px);
   margin: 0 auto;
 }
 
-.other-thumb img { display: block; transition: transform .4s ease; }
-.other-thumb:hover img { transform: translateY(-6px); }
+.other-thumb { transition: transform .4s ease; }
+.other-thumb:hover { transform: translateY(-6px); }
+.monitor-img { display: block; width: 100%; }
+
+/* 모니터 화면 영역 (맥.png 기준 x 237~958, y 93~500) */
+.monitor-screen {
+  position: absolute;
+  left: 19.49%;
+  top: 11.86%;
+  width: 59.38%;
+  height: 52.04%;
+  overflow: hidden;
+  background: #0d0d0d;
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  row-gap: 4%;
+  padding: 3.5% 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.screen-row {
+  display: flex;
+  gap: 2.5cqw;
+  width: max-content;
+  height: 100%;
+  min-height: 0;
+  animation: screenFlow 38s linear infinite;
+}
+
+.screen-row.reverse { animation-direction: reverse; animation-duration: 44s; }
+
+.screen-row img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 1cqw;
+  display: block;
+}
+
+.other-thumb:hover .screen-row { animation-play-state: paused; }
+.other-thumb:hover .monitor-screen img { filter: brightness(.55); }
+.monitor-screen img { transition: filter .3s; }
+
+@keyframes screenFlow {
+  from { transform: translateX(0); }
+  /* 같은 세트를 두 번 넣었으므로 절반 + gap 절반 만큼 이동하면 이음새 없이 반복 */
+  to { transform: translateX(calc(-50% - 1.25cqw)); }
+}
+
+.other-all { text-align: center; margin-top: 36px; }
+
+.other-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 34px;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-weight: 700;
+  transition: background .3s, transform .3s, box-shadow .3s;
+}
+
+.other-all-btn span { transition: transform .3s; }
+.other-all-btn:hover { background: var(--blue); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0, 166, 214, .3); }
+.other-all-btn:hover span { transform: translateX(4px); }
 
 .hover-circle {
   position: absolute;
@@ -442,7 +509,7 @@ img { max-width: 100%; }
   justify-content: center;
   align-items: center;
   font-family: "Prosto One", sans-serif;
-  font-size: 28px;
+  font-size: 26px;
   color: #000;
   opacity: 0;
   transform: translate(-50%, -50%) scale(.8);
@@ -452,15 +519,9 @@ img { max-width: 100%; }
 
 .other-thumb:hover .hover-circle { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
-/* 터치 기기에서는 항상 표시 */
+/* 터치 기기: 썸네일을 가리지 않도록 원은 숨기고 아래 버튼으로 안내 */
 @media (hover: none) {
-  .hover-circle {
-    opacity: 1;
-    width: 96px;
-    height: 96px;
-    font-size: 16px;
-    transform: translate(-50%, -50%);
-  }
+  .hover-circle { display: none; }
 }
 
 .scroll-thank {
@@ -738,6 +799,10 @@ img { max-width: 100%; }
   .award-btn2 { width: 100%; justify-content: center; }
 
   #OtherWork .other-center p { font-size: 18px; padding-top: 10px; }
+  .other-all-btn { width: 100%; justify-content: center; }
+  /* 맥.png 좌우 투명 여백(약 16%)만큼 키워서 모니터가 화면 폭을 채우게 */
+  .other-thumb { width: 145%; margin-left: -22.5%; }
+  #OtherWork { overflow-x: clip; }
   .scroll-thank { font-size: 18px; text-align: center; }
 
   .contact-msg { font-size: 18px; }
