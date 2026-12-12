@@ -444,16 +444,19 @@
     // ============================
     // reveal animation (스크롤)
     // ============================
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("show");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
+    // 내릴 때마다 아래에서 올라오고, 다시 올리면 숨겨짐 (기존 방식)
+    const revealItems = document.querySelectorAll(".reveal");
 
-    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+    function revealOnScroll() {
+      revealItems.forEach(item => {
+        const itemTop = item.getBoundingClientRect().top;
+        item.classList.toggle("show", itemTop < window.innerHeight * 0.9);
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll, { passive: true });
+    window.addEventListener("load", revealOnScroll);
+    revealOnScroll();
 
     // ============================
     // Portfolio 탭 (스와이프 지원)

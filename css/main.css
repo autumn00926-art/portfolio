@@ -261,7 +261,6 @@ img { max-width: 100%; }
   padding: 34px 36px;
   background: #fff;
   border-radius: var(--radius);
-  border: 1px solid rgba(0, 0, 0, .08);
 }
 
 .profile-section h2 {
@@ -302,8 +301,8 @@ img { max-width: 100%; }
 /* ---------------- REVEAL ---------------- */
 .reveal {
   opacity: 0;
-  transform: translateY(50px);
-  transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+  transform: translateY(60px);
+  transition: all .5s;
 }
 
 .reveal.show { opacity: 1; transform: none; }
